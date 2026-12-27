@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrado</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --muted: #777; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { margin-bottom: 0; }
+  h2 { margin-top: 40px; }
+  .muted { color: var(--muted); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  img { max-width: 100%; background: #fff; }
+  .pair { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+</style>
+</head>
+<body>
+<h1>Calibrado</h1>
+<p>How close can a simple football model get to the betting market, and where does it fail?</p>
+<p class="muted">Built 27 Dec 2026 18:05 UTC. Results up to 21 Dec 2026.
+<a href="https://github.com/TJA0308/Calibrado">Code and method</a>. Not betting advice.</p>
+
+<h2>Predictions</h2>
+<p>Each round is saved before kickoff and never edited.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: unset;">
+      <th>Date</th>
+      <th>Match</th>
+      <th>Home</th>
+      <th>Draw</th>
+      <th>Away</th>
+      <th>Result</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-12-29</td>
+      <td>Everton v Man City</td>
+      <td>23%</td>
+      <td>26%</td>
+      <td>51%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-29</td>
+      <td>Hull v Leeds</td>
+      <td>30%</td>
+      <td>28%</td>
+      <td>42%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-29</td>
+      <td>Tottenham v Brighton</td>
+      <td>29%</td>
+      <td>28%</td>
+      <td>43%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Aston Villa v Liverpool</td>
+      <td>49%</td>
+      <td>25%</td>
+      <td>26%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Coventry v Brentford</td>
+      <td>20%</td>
+      <td>27%</td>
+      <td>53%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Crystal Palace v Bournemouth</td>
+      <td>26%</td>
+      <td>26%</td>
+      <td>48%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Fulham v Arsenal</td>
+      <td>13%</td>
+      <td>23%</td>
+      <td>64%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Ipswich v Chelsea</td>
+      <td>20%</td>
+      <td>27%</td>
+      <td>53%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Man United v Sunderland</td>
+      <td>47%</td>
+      <td>27%</td>
+      <td>26%</td>
+      <td>not in data yet</td>
+    </tr>
+    <tr>
+      <td>2026-12-30</td>
+      <td>Newcastle v Nott'm Forest</td>
+      <td>51%</td>
+      <td>26%</td>
+      <td>24%</td>
+      <td>not in data yet</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<h2>2025/26 test, scored once</h2>
+<p>The model is behind the market. Lower log loss is better.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: unset;">
+      <th>League</th>
+      <th>Method</th>
+      <th>Matches</th>
+      <th>Log loss</th>
+      <th>Accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Premier League</td>
+      <td>Model</td>
+      <td>380</td>
+      <td>1.040</td>
+      <td>49.2%</td>
+    </tr>
+    <tr>
+      <td>Premier League</td>
+      <td>Market (closing odds)</td>
+      <td>380</td>
+      <td>1.012</td>
+      <td>49.5%</td>
+    </tr>
+    <tr>
+      <td>Premier League</td>
+      <td>Training rates</td>
+      <td>380</td>
+      <td>1.081</td>
+      <td>42.6%</td>
+    </tr>
+    <tr>
+      <td>Premier League</td>
+      <td>Always home win</td>
+      <td>380</td>
+      <td></td>
+      <td>42.6%</td>
+    </tr>
+    <tr>
+      <td>La Liga</td>
+      <td>Model</td>
+      <td>379</td>
+      <td>0.989</td>
+      <td>51.2%</td>
+    </tr>
+    <tr>
+      <td>La Liga</td>
+      <td>Market (closing odds)</td>
+      <td>379</td>
+      <td>0.967</td>
+      <td>54.4%</td>
+    </tr>
+    <tr>
+      <td>La Liga</td>
+      <td>Training rates</td>
+      <td>379</td>
+      <td>1.051</td>
+      <td>48.8%</td>
+    </tr>
+    <tr>
+      <td>La Liga</td>
+      <td>Always home win</td>
+      <td>379</td>
+      <td></td>
+      <td>48.8%</td>
+    </tr>
+    <tr>
+      <td>Both</td>
+      <td>Model</td>
+      <td>759</td>
+      <td>1.014</td>
+      <td>50.2%</td>
+    </tr>
+    <tr>
+      <td>Both</td>
+      <td>Market (closing odds)</td>
+      <td>759</td>
+      <td>0.989</td>
+      <td>51.9%</td>
+    </tr>
+    <tr>
+      <td>Both</td>
+      <td>Training rates</td>
+      <td>759</td>
+      <td>1.066</td>
+      <td>45.7%</td>
+    </tr>
+    <tr>
+      <td>Both</td>
+      <td>Always home win</td>
+      <td>759</td>
+      <td></td>
+      <td>45.7%</td>
+    </tr>
+  </tbody>
+</table></div>
+<p><img src="calibration_2526.png" alt="Calibration of model and market on 2025/26, for home wins, draws and away wins"></p>
+
+<h2>Elo ratings</h2>
+<p class="muted">Leagues are rated separately and cannot be compared.</p>
+<div class="pair"><div><h3>Premier League</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: unset;">
+      <th>Team</th>
+      <th>Elo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Arsenal</td>
+      <td>1823</td>
+    </tr>
+    <tr>
+      <td>Man City</td>
+      <td>1747</td>
+    </tr>
+    <tr>
+      <td>Liverpool</td>
+      <td>1682</td>
+    </tr>
+    <tr>
+      <td>Aston Villa</td>
+      <td>1662</td>
+    </tr>
+    <tr>
+      <td>Brighton</td>
+      <td>1660</td>
+    </tr>
+    <tr>
+      <td>Leeds</td>
+      <td>1651</td>
+    </tr>
+    <tr>
+      <td>Brentford</td>
+      <td>1648</td>
+    </tr>
+    <tr>
+      <td>Bournemouth</td>
+      <td>1647</td>
+    </tr>
+    <tr>
+      <td>Newcastle</td>
+      <td>1613</td>
+    </tr>
+    <tr>
+      <td>Chelsea</td>
+      <td>1578</td>
+    </tr>
+    <tr>
+      <td>Nott'm Forest</td>
+      <td>1574</td>
+    </tr>
+    <tr>
+      <td>Hull</td>
+      <td>1543</td>
+    </tr>
+    <tr>
+      <td>Man United</td>
+      <td>1543</td>
+    </tr>
+    <tr>
+      <td>Tottenham</td>
+      <td>1540</td>
+    </tr>
+    <tr>
+      <td>Sunderland</td>
+      <td>1529</td>
+    </tr>
+    <tr>
+      <td>Everton</td>
+      <td>1525</td>
+    </tr>
+    <tr>
+      <td>Fulham</td>
+      <td>1520</td>
+    </tr>
+    <tr>
+      <td>Coventry</td>
+      <td>1481</td>
+    </tr>
+    <tr>
+      <td>Crystal Palace</td>
+      <td>1468</td>
+    </tr>
+    <tr>
+      <td>Ipswich</td>
+      <td>1384</td>
+    </tr>
+  </tbody>
+</table></div><div><h3>La Liga</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: unset;">
+      <th>Team</th>
+      <th>Elo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Barcelona</td>
+      <td>1899</td>
+    </tr>
+    <tr>
+      <td>Real Madrid</td>
+      <td>1785</td>
+    </tr>
+    <tr>
+      <td>Ath Madrid</td>
+      <td>1686</td>
+    </tr>
+    <tr>
+      <td>Villarreal</td>
+      <td>1638</td>
+    </tr>
+    <tr>
+      <td>Betis</td>
+      <td>1637</td>
+    </tr>
+    <tr>
+      <td>Sevilla</td>
+      <td>1578</td>
+    </tr>
+    <tr>
+      <td>Ath Bilbao</td>
+      <td>1573</td>
+    </tr>
+    <tr>
+      <td>Alaves</td>
+      <td>1555</td>
+    </tr>
+    <tr>
+      <td>Vallecano</td>
+      <td>1548</td>
+    </tr>
+    <tr>
+      <td>Valencia</td>
+      <td>1533</td>
+    </tr>
+    <tr>
+      <td>Sociedad</td>
+      <td>1519</td>
+    </tr>
+    <tr>
+      <td>Espanol</td>
+      <td>1510</td>
+    </tr>
+    <tr>
+      <td>Santander</td>
+      <td>1504</td>
+    </tr>
+    <tr>
+      <td>Celta</td>
+      <td>1494</td>
+    </tr>
+    <tr>
+      <td>Getafe</td>
+      <td>1476</td>
+    </tr>
+    <tr>
+      <td>Osasuna</td>
+      <td>1472</td>
+    </tr>
+    <tr>
+      <td>La Coruna</td>
+      <td>1458</td>
+    </tr>
+    <tr>
+      <td>Levante</td>
+      <td>1450</td>
+    </tr>
+    <tr>
+      <td>Elche</td>
+      <td>1441</td>
+    </tr>
+    <tr>
+      <td>Malaga</td>
+      <td>1271</td>
+    </tr>
+  </tbody>
+</table></div></div>
+</body>
+</html>

@@ -25,14 +25,21 @@ def updated_ratings(
     return home_rating + change, away_rating - change
 
 
-def add_elo(df: pd.DataFrame, k: float = 20, home_adv: float = 60, start: float = 1500) -> pd.DataFrame:
+def add_elo(
+    df: pd.DataFrame,
+    k: float = 20,
+    home_adv: float = 60,
+    start: float = 1500,
+    initial: dict[str, float] | None = None,
+) -> pd.DataFrame:
     """Return a copy of df with the pre-match Elo ratings for each match.
 
     df must be in date order, with columns home_team, away_team and result ("H", "D", "A", or missing).
     New columns: home_elo_pre and away_elo_pre (ratings before kickoff), and elo_diff, which is
-    home minus away with no home advantage in it.
+    home minus away with no home advantage in it. `initial` gives named teams their own starting
+    rating in place of `start`.
     """
-    ratings: dict[str, float] = {}
+    ratings: dict[str, float] = dict(initial or {})
     home_pre: list[float] = []
     away_pre: list[float] = []
 

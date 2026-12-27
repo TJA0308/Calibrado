@@ -7,6 +7,7 @@ Run `python -m calibrado.data` to download the raw CSVs and print the checks.
 
 from __future__ import annotations
 
+import argparse
 import urllib.request
 from pathlib import Path
 
@@ -45,10 +46,10 @@ def season_label(season: str) -> str:
     return f"20{season[:2]}/{season[2:]}"
 
 
-def download(season: str, code: str) -> Path:
-    """Save one raw CSV to data/raw/. Does nothing if the file is already there."""
+def download(season: str, code: str, refresh: bool = False) -> Path:
+    """Save one raw CSV to data/raw/. Does nothing if the file is already there, unless refresh is set."""
     path = raw_path(season, code)
-    if path.exists():
+    if path.exists() and not refresh:
         return path
     url = BASE_URL.format(season=season, code=code)
     with urllib.request.urlopen(url, timeout=30) as response:
@@ -145,7 +146,14 @@ def summarize(matches: pd.DataFrame) -> pd.DataFrame:
     return table
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Download the raw files and print the checks.")
+    parser.add_argument("--refresh", action="store_true", help="Download the unfinished season again.")
+    if parser.parse_args(argv).refresh:
+        for season in (s for s in SEASONS if season_label(s) in PARTIAL_SEASONS):
+            for code in LEAGUES:
+                download(season, code, refresh=True)
+
     paths = [download(s, c) for s in SEASONS for c in LEAGUES]
     print(f"Raw files present: {len(paths)} of {len(paths)} in {RAW_DIR}")
 

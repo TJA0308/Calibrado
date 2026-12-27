@@ -1,0 +1,5 @@
+inputs,2024/25 validation,2025/26 test
+Training rates only,1.076669,1.066339
+Elo only,0.980479,1.014385
+Elo + form + goal difference,0.982335,1.014403
+Elo + form + goal difference + rest (v1),0.983404,1.014455

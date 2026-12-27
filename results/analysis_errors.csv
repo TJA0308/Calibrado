@@ -1,0 +1,10 @@
+slice,matches,model,market,gap
+All matches,759,1.014455,0.989169,0.025286
+Premier League,380,1.039917,1.011767,0.028150
+La Liga,379,0.988926,0.966512,0.022414
+Ended in a draw,197,1.386026,1.339312,0.046714
+Did not end in a draw,562,0.884207,0.866432,0.017775
+August and September,129,1.028800,0.985437,0.043362
+October to May,630,1.011518,0.989933,0.021585
+A promoted team playing,215,1.003315,0.961475,0.041840
+Barcelona or Real Madrid playing,74,0.748185,0.683257,0.064928
