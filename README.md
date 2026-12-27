@@ -9,6 +9,9 @@ market's was 0.9892. Elo ratings alone did as well as the full model.
 
 **Live page:** https://tja0308.github.io/Calibrado/
 
+**Public record:** predictions saved before kickoff are in [`predictions/`](predictions/), for example
+[29 and 30 December 2026](predictions/2026-12-29.csv).
+
 ## Results on 2025/26
 
 759 matches; lower log loss is better. Every method is scored on the same matches.
@@ -36,6 +39,21 @@ independent, so treat it as approximate.
 - **Splits, by time:** train 2016/17 to 2023/24, choose settings on 2024/25 (Elo K = 40, home
   advantage = 0 in the Elo update), then fit through 2024/25 and score 2025/26 once.
 - **Odds** are only the benchmark. They are never an input.
+
+## Home advantage
+
+2016/17 to 2024/25. Home advantage is the home win share minus the away win share, in percentage
+points.
+
+| League | Home wins | Away wins | Home advantage (95% interval) |
+| --- | --- | --- | --- |
+| Premier League | 44.9% | 32.4% | 12.5 (9.6 to 15.4) |
+| La Liga | 45.1% | 28.5% | 16.6 (13.8 to 19.5) |
+
+2020/21 stands out: in the Premier League, away wins outnumbered home wins (-2.4 points). Matches were
+largely played without crowds that season, but this project does not test whether that was the cause.
+
+![Home advantage by season](figures/home_advantage.png)
 
 ## What each input added
 
@@ -117,8 +135,12 @@ a new round with `python -m calibrado.webpage`, then commit and push.
 ## Layout
 
 ```
-calibrado/     data, Elo, features, model, benchmark, analysis
+calibrado/     data, Elo, features, model, benchmark, analysis, public record, web page
+notebooks/     explore.py, which draws the exploration charts
+figures/       charts
 app.py         Streamlit dashboard
+docs/          static page served by GitHub Pages
+fixtures.csv   the round to predict next
 predictions/   one file per round, append only
 results/       2025/26 scores and analysis tables
 tests/         pytest
