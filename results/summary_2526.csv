@@ -1,0 +1,13 @@
+league,method,matches,log_loss,accuracy
+E0,model,380,1.039917,0.492105
+E0,market,380,1.011767,0.494737
+E0,rates,380,1.081488,0.426316
+E0,always_home,380,,0.426316
+SP1,model,379,0.988926,0.511873
+SP1,market,379,0.966512,0.543536
+SP1,rates,379,1.051150,0.488127
+SP1,always_home,379,,0.488127
+both,model,759,1.014455,0.501976
+both,market,759,0.989169,0.519104
+both,rates,759,1.066339,0.457181
+both,always_home,759,,0.457181
