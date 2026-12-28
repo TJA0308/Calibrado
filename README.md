@@ -7,6 +7,8 @@ A Premier League and La Liga match forecaster, benchmarked against betting-marke
 **Answer:** not all the way. On 2025/26, scored once, the model's log loss was 1.0145 and the closing
 market's was 0.9892. Elo ratings alone did as well as the full model.
 
+![tests](https://github.com/TJA0308/Calibrado/actions/workflows/tests.yml/badge.svg)
+
 **Live page:** https://tja0308.github.io/Calibrado/
 
 **Public record:** predictions saved before kickoff are in [`predictions/`](predictions/), for example
@@ -39,6 +41,29 @@ independent, so treat it as approximate.
 - **Splits, by time:** train 2016/17 to 2023/24, choose settings on 2024/25 (Elo K = 40, home
   advantage = 0 in the Elo update), then fit through 2024/25 and score 2025/26 once.
 - **Odds** are only the benchmark. They are never an input.
+
+## Data used
+
+7,932 matches from 2016/17 to 21 December 2026, in two leagues, with 67 teams. A match is used only
+if both teams have an earlier match in the data.
+
+| Purpose | Fitted on | Scored on |
+| --- | --- | --- |
+| Choosing settings | 6,037 matches, 2016/17 to 2023/24 | 759 matches, 2024/25 |
+| Final test | 6,796 matches, 2016/17 to 2024/25 | 759 matches, 2025/26 |
+| First live round | 7,885 matches, up to 21 December 2026 | 10 matches, 29 and 30 December 2026 |
+
+## Checks
+
+- **Tests:** `pytest` covers date parsing, season counts, Elo, leakage, the append-only record and
+  the app. GitHub Actions runs it on every push.
+- **One-off audit, 28 December 2026:** a separate rewrite of the CSV reading, Elo and features (not
+  in this repository) gave the same model inputs for all 7,932 matches and the same validation and
+  test log loss. Randomising later results changed no earlier inputs.
+- **Home advantage setting:** on validation, values from -90 to 60 differ by about 0.0001 in log
+  loss. The logistic regression learns home advantage itself, so the Elo setting matters very little.
+- **What the checks cannot show:** that 2025/26 was scored only once rests on the commit history and
+  a guard that refuses to overwrite the results file.
 
 ## Home advantage
 

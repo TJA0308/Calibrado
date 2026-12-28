@@ -78,7 +78,7 @@ def raw_ready():
 
 
 def test_predictions_add_to_one_and_keep_the_fixture_teams(tmp_path, raw_ready):
-    path = _fixtures_file(tmp_path, "2026-12-28,E0,Arsenal,Chelsea\n")
+    path = _fixtures_file(tmp_path, "2099-01-01,E0,Arsenal,Chelsea\n")
     predictions = model.predict_fixtures(model.read_fixtures(path))
 
     assert len(predictions) == 1
@@ -88,7 +88,7 @@ def test_predictions_add_to_one_and_keep_the_fixture_teams(tmp_path, raw_ready):
 
 
 def test_unknown_team_is_refused_not_guessed(tmp_path, raw_ready):
-    path = _fixtures_file(tmp_path, "2026-12-28,E0,Arsenal,Nowhere FC\n")
+    path = _fixtures_file(tmp_path, "2099-01-01,E0,Arsenal,Nowhere FC\n")
     with pytest.raises(ValueError, match="No earlier matches"):
         model.predict_fixtures(model.read_fixtures(path))
 

@@ -30,6 +30,9 @@ from sklearn.preprocessing import StandardScaler
 
 from calibrado import data, elo, features
 
+# scipy reports an unknown solver option from sklearn's lbfgs. The fit is unaffected.
+warnings.filterwarnings("ignore", message="Unknown solver options")
+
 REST_CAP = 14  # days. Longer gaps are the calendar (summer break, return after absence), not fatigue.
 MODEL_INPUTS = ["elo_diff", "form_diff", "gd_diff", "rest_diff"]
 OUTCOMES = ["A", "D", "H"]  # the order of model.classes_
@@ -231,8 +234,6 @@ def live(path: Path) -> None:
 # ---- Validation (Phase 4) ------------------------------------------------------------------------
 
 def validate() -> None:
-    # scipy reports an unknown solver option from sklearn's lbfgs. The fit is unaffected.
-    warnings.filterwarnings("ignore", message="Unknown solver options")
     matches = features.add_features(data.load_matches(seasons=data.SEASONS[:9]))  # through 2024/25 only
     results = pd.DataFrame([evaluate(matches, k, h) for k in K_GRID for h in HOME_ADV_GRID])
     results = results.sort_values("log_loss").reset_index(drop=True)
